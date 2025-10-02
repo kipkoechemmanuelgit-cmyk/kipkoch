@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Skymax — Community</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+  <script defer src="firebase-config.js"></script>
+  <script defer src="app-firebase.js"></script>
+</head>
+<body>
+  <nav class="nav">
+    <div class="brand">Skymax</div>
+    <div class="nav-right">
+      <span id="userDisplay" class="muted"></span>
+      <button id="btnSignOut" class="btn small" style="display:none">Logout</button>
+    </div>
+  </nav>
+  <main class="container">
+    <section class="card auth-card" id="authCard">
+      <h2>Welcome to Skymax</h2>
+      <p class="muted">Sign in to join the community — post jobs, share skills, chat live.</p>
+      <input id="email" placeholder="Email" type="email">
+      <input id="password" placeholder="Password" type="password">
+      <input id="displayName" placeholder="Full name (for signup)">
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <button id="btnSignUp" class="btn small">Sign up</button>
+        <button id="btnSignIn" class="btn small ghost">Sign in</button>
+        <button id="btnGoogle" class="btn small">Sign in with Google</button>
+      </div>
+      <p class="muted" style="margin-top:8px">Your data is safe. Use a real email for account recovery.</p>
+    </section>
+    <section class="card" id="chatCard" style="display:none">
+      <div class="chat-header">
+        <h2>Community Chat</h2>
+        <p class="muted">Real-time messages — text + images</p>
+      </div>
+      <div id="feed" class="feed"></div>
+      <div class="composer">
+        <input id="msgText" placeholder="Write a message..." />
+        <input id="msgImage" type="file" accept="image/*" />
+        <button id="btnSend" class="btn">Send</button>
+      </div>
+    </section>
+    <section class="card" id="downloadsCard">
+      <h2>Downloads</h2>
+      <div id="downloadsGrid" class="downloads-grid"></div>
+    </section>
+    <footer class="footer card">
+      <p>© 2025 Koechii's Tech Arena — Skymax</p>
+    </footer>
+  </main>
+  <script src="main.js"></script>
+  <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}</script>
+</body>
+</html>
